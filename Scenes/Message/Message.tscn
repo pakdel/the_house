@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmkeqag0sdaih"]
+
+[ext_resource type="Script" uid="uid://d3u3wi0gaouox" path="res://Scenes/Message/Message.gd" id="1_nnsya"]
+[ext_resource type="StyleBox" uid="uid://diet4fb83knsv" path="res://Resources/message_style.tres" id="2_i1caq"]
+
+[node name="Message" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_nnsya")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(500, 100)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_i1caq")
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_type_variation = &"TooltipLabel"
+theme_override_font_sizes/font_size = 32
+text = "Message"
+horizontal_alignment = 1

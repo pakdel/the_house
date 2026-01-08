@@ -1,0 +1,49 @@
+[gd_scene load_steps=9 format=3 uid="uid://cw0gxvxw6qtjo"]
+
+[ext_resource type="Script" uid="uid://bi8q813dcxhgn" path="res://Scenes/Rooms/Kitchen/Kitchen.gd" id="1_t1x4f"]
+[ext_resource type="Texture2D" uid="uid://xtv87ivawwk2" path="res://Assets/kitchen.jpg" id="2_8dacv"]
+[ext_resource type="Script" uid="uid://vnywwqoxmglx" path="res://Scenes/Rooms/Kitchen/Chocolat.gd" id="3_fbs8f"]
+[ext_resource type="Script" uid="uid://uaptigpfiesv" path="res://Scenes/Rooms/Kitchen/Range.gd" id="4_5m3t4"]
+[ext_resource type="Script" uid="uid://bexnkgjbpjttn" path="res://Scenes/Rooms/Kitchen/Bread.gd" id="5_4u0us"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5m3t4"]
+size = Vector2(67, 93)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4u0us"]
+size = Vector2(184, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23e8t"]
+size = Vector2(66, 57)
+
+[node name="Kitchen" type="Node2D"]
+script = ExtResource("1_t1x4f")
+
+[node name="Kitchen" type="Sprite2D" parent="."]
+position = Vector2(574.98474, 322.125)
+scale = Vector2(0.49009153, 0.4900915)
+texture = ExtResource("2_8dacv")
+
+[node name="Chocolat" type="Area2D" parent="."]
+script = ExtResource("3_fbs8f")
+metadata/_custom_type_script = "uid://b01iupml3mteu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chocolat"]
+position = Vector2(151.5, 400.5)
+shape = SubResource("RectangleShape2D_5m3t4")
+
+[node name="Range" type="Area2D" parent="."]
+position = Vector2(890, 438)
+script = ExtResource("4_5m3t4")
+metadata/_custom_type_script = "uid://b01iupml3mteu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range"]
+position = Vector2(64, 33.5)
+shape = SubResource("RectangleShape2D_4u0us")
+
+[node name="Bread" type="Area2D" parent="."]
+script = ExtResource("5_4u0us")
+metadata/_custom_type_script = "uid://b01iupml3mteu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bread"]
+position = Vector2(929, 606.5)
+shape = SubResource("RectangleShape2D_23e8t")

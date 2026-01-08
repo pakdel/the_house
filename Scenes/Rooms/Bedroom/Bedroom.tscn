@@ -1,0 +1,100 @@
+[gd_scene load_steps=13 format=3 uid="uid://cqryy6chkj7ia"]
+
+[ext_resource type="Texture2D" uid="uid://dy5t3lbdcrwqh" path="res://Assets/bedroom.png" id="1_bn4mn"]
+[ext_resource type="Script" uid="uid://c57xwfnb6fhl7" path="res://Scenes/Rooms/Bedroom/Bedroom.gd" id="1_qd8ot"]
+[ext_resource type="Script" uid="uid://cs37j1n3tl3ew" path="res://Scenes/Rooms/Bedroom/Door.gd" id="3_e2bbf"]
+[ext_resource type="Texture2D" uid="uid://wuumcunnhv2u" path="res://Assets/door_knob.png" id="4_3gbim"]
+[ext_resource type="Script" uid="uid://df21tr21jtt2i" path="res://Scenes/Rooms/Bedroom/Teddy.gd" id="5_5dshf"]
+[ext_resource type="Texture2D" uid="uid://cavb2tlmn4aiw" path="res://Assets/teddy.png" id="6_4eiqc"]
+[ext_resource type="Texture2D" uid="uid://dr3kedpip4mn" path="res://Assets/king_teddy.png" id="7_qskol"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnvew"]
+size = Vector2(273, 715)
+
+[sub_resource type="Animation" id="Animation_e2bbf"]
+resource_name = "flash"
+length = 0.6
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.73333335), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_drmy4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6b4ev"]
+_data = {
+&"RESET": SubResource("Animation_drmy4"),
+&"flash": SubResource("Animation_e2bbf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qho1r"]
+size = Vector2(59.5, 101)
+
+[node name="Bedroom" type="Node2D"]
+script = ExtResource("1_qd8ot")
+
+[node name="Bedroom" type="Sprite2D" parent="."]
+position = Vector2(561, 331)
+scale = Vector2(0.8046875, 0.8046875)
+texture = ExtResource("1_bn4mn")
+
+[node name="Door" type="Area2D" parent="."]
+position = Vector2(0, 29)
+script = ExtResource("3_e2bbf")
+metadata/_custom_type_script = "uid://b01iupml3mteu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door"]
+position = Vector2(127, 259.5)
+shape = SubResource("RectangleShape2D_bnvew")
+
+[node name="DoorKnob" type="Sprite2D" parent="."]
+position = Vector2(224, 311)
+scale = Vector2(0.070270285, 0.070270285)
+texture = ExtResource("4_3gbim")
+
+[node name="DoorKnobAnimationPlayer" type="AnimationPlayer" parent="DoorKnob"]
+libraries = {
+&"": SubResource("AnimationLibrary_6b4ev")
+}
+
+[node name="Teddy" type="Area2D" parent="."]
+position = Vector2(0, 29)
+script = ExtResource("5_5dshf")
+metadata/_custom_type_script = "uid://df21tr21jtt2i"
+
+[node name="Teddy" type="Sprite2D" parent="Teddy"]
+visible = false
+position = Vector2(778.50006, 326.09195)
+scale = Vector2(0.13970575, 0.13970576)
+texture = ExtResource("6_4eiqc")
+
+[node name="KingTeddy" type="Sprite2D" parent="Teddy"]
+position = Vector2(776, 314)
+scale = Vector2(0.15414515, 0.15414518)
+texture = ExtResource("7_qskol")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Teddy"]
+position = Vector2(777.25, 314.5)
+shape = SubResource("RectangleShape2D_qho1r")
